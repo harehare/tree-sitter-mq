@@ -51,6 +51,12 @@
   "${" @punctuation.special
   "}" @punctuation.special) @embedded
 
+(interpolation
+  "\\(" @punctuation.special
+  ")" @punctuation.special) @embedded
+
+(escape_sequence) @string.escape
+
 ; Type patterns
 (type_pattern) @type
 

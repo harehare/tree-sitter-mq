@@ -136,7 +136,8 @@ Selector call with string arg
     selector: (selector_expr
       property: (identifier))
     arguments: (argument_list
-      (string))))
+      (string
+        (string_content)))))
 
 ==================
 Quoted string property selector
@@ -148,7 +149,8 @@ Quoted string property selector
 
 (source_file
   (selector_expr
-    property: (string)))
+    property: (string
+      (string_content))))
 
 ==================
 Quoted string property selector with Japanese
@@ -160,7 +162,8 @@ Quoted string property selector with Japanese
 
 (source_file
   (selector_expr
-    property: (string)))
+    property: (string
+      (string_content))))
 
 ==================
 Chained quoted string property selector
@@ -173,8 +176,10 @@ Chained quoted string property selector
 (source_file
   (selector_expr
     base: (selector_expr
-      property: (string))
-    property: (string)))
+      property: (string
+        (string_content)))
+    property: (string
+      (string_content))))
 
 ==================
 Mixed identifier and quoted string selector
@@ -188,4 +193,5 @@ Mixed identifier and quoted string selector
   (selector_expr
     base: (selector_expr
       property: (identifier))
-    property: (string)))
+    property: (string
+      (string_content))))
