@@ -44,7 +44,8 @@ end
     (let_expr
       name: (identifier)
       value: (pipe
-        (string)
+        (string
+          (string_content))
         (identifier)))))
 
 ==================
@@ -179,7 +180,8 @@ x | add(1)
     (identifier)
     (call_expr
       function: (identifier)
-      arguments: (argument_list (number)))))
+      arguments: (argument_list
+        (number)))))
 
 ==================
 Array literal
@@ -207,7 +209,8 @@ Dict literal
   (dict
     (dict_entry
       key: (identifier)
-      value: (string))
+      value: (string
+        (string_content)))
     (dict_entry
       key: (identifier)
       value: (number))))
@@ -226,7 +229,6 @@ let x = 1
   (let_expr
     name: (identifier)
     value: (number)))
-
 
 ==================
 Until expression
@@ -265,7 +267,8 @@ unless (x == 1):
       (binary_expr
         (identifier)
         (number)))
-    body: (string)))
+    body: (string
+      (string_content))))
 
 ==================
 Simple assignment
@@ -421,7 +424,6 @@ x @ :uri
     (identifier)
     (symbol)))
 
-
 ==================
 Or pattern - literals
 ==================
@@ -439,12 +441,17 @@ end
     (match_arm
       pattern: (pattern
         (or_pattern
-          (literal_pattern (number))
-          (literal_pattern (number))))
-      body: (string))
+          (literal_pattern
+            (number))
+          (literal_pattern
+            (number))))
+      body: (string
+        (string_content)))
     (match_arm
-      pattern: (pattern (wildcard_pattern))
-      body: (string))))
+      pattern: (pattern
+        (wildcard_pattern))
+      body: (string
+        (string_content)))))
 
 ==================
 Or pattern - types
@@ -465,10 +472,13 @@ end
         (or_pattern
           (type_pattern)
           (type_pattern)))
-      body: (string))
+      body: (string
+        (string_content)))
     (match_arm
-      pattern: (pattern (wildcard_pattern))
-      body: (string))))
+      pattern: (pattern
+        (wildcard_pattern))
+      body: (string
+        (string_content)))))
 
 ==================
 Try/catch expression
@@ -483,7 +493,8 @@ try: risky() catch: "fallback"
     body: (call_expr
       function: (identifier)
       arguments: (argument_list))
-    handler: (string)))
+    handler: (string
+      (string_content))))
 
 ==================
 Try/catch expression with error binder
@@ -702,3 +713,53 @@ a + fn(x): x;
         (parameter
           (identifier)))
       (identifier))))
+
+================================================================================
+Backslash-paren interpolation in plain string
+================================================================================
+
+"Hello \(name) World!"
+"v=\(1 | add(2)) w=\("ab" | upcase())"
+"a\("b\(1 + 1)c")d"
+"\\(not) \)"
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (string
+    (string_content)
+    (interpolation
+      (identifier))
+    (string_content))
+  (string
+    (string_content)
+    (interpolation
+      (pipe
+        (number)
+        (call_expr
+          (identifier)
+          (argument_list
+            (number)))))
+    (string_content)
+    (interpolation
+      (pipe
+        (string
+          (string_content))
+        (call_expr
+          (identifier)
+          (argument_list)))))
+  (string
+    (string_content)
+    (interpolation
+      (string
+        (string_content)
+        (interpolation
+          (binary_expr
+            (number)
+            (number)))
+        (string_content)))
+    (string_content))
+  (string
+    (escape_sequence)
+    (string_content)
+    (escape_sequence)))

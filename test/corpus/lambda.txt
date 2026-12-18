@@ -156,7 +156,8 @@ Lambda ends at closing brace
 (source_file
   (dict
     (dict_entry
-      (string)
+      (string
+        (string_content))
       (function_expr
         (parameter_list
           (parameter

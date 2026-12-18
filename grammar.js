@@ -553,8 +553,27 @@ module.exports = grammar({
       return token(choice(float, decimal));
     },
 
-    string: (_) =>
-      token(seq('"', repeat(choice(/[^"\\]/, seq("\\", /./))), '"')),
+    // Plain string. `\(expr)` embeds an expression, as in jq.
+    string: ($) =>
+      seq(
+        '"',
+        repeat(
+          choice(
+            alias($._plain_string_content, $.string_content),
+            $.escape_sequence,
+            alias($._backslash_interpolation, $.interpolation)
+          )
+        ),
+        token.immediate('"')
+      ),
+
+    _plain_string_content: (_) => token.immediate(prec(1, /[^"\\]+/)),
+
+    // Any escape except `\(`, which starts an interpolation
+    escape_sequence: (_) => token.immediate(seq("\\", /[^(]/)),
+
+    _backslash_interpolation: ($) =>
+      seq(token.immediate("\\("), $._expression, ")"),
 
     bytes: (_) =>
       token(seq('b"', repeat(choice(/[^"\\]/, seq("\\", /./))), '"')),
